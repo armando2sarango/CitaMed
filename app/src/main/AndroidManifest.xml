@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CitaMed">
         <activity
+            android:name=".PageLogin"
+            android:exported="false" />
+        <activity
             android:name=".Login_page"
             android:exported="false" />
         <activity
