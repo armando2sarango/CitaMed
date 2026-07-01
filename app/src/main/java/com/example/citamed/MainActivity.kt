@@ -7,7 +7,7 @@ import androidx.activity.ComponentActivity
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val intent = Intent(this, PaginaPrincipal::class.java)
+        val intent = Intent(this, PageLogin::class.java)
         startActivity(intent)
         finish()
     }

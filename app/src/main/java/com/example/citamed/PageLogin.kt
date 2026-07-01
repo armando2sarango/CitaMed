@@ -5,18 +5,12 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import kotlin.jvm.java
-
+import com.google.android.material.snackbar.Snackbar
 
 class PageLogin : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_page_login)
 
         val mail = findViewById<EditText>(R.id.txt_mailLogin)
@@ -25,34 +19,48 @@ class PageLogin : AppCompatActivity() {
         val registro = findViewById<TextView>(R.id.txt_cuenta)
 
         login.setOnClickListener {
-
             val correo = mail.text.toString().trim()
             val clave = password.text.toString().trim()
 
-            if (correo == "admin@citamed.com" && clave == "12345") {
-
-                val intent = Intent(this, PaginaPrincipal::class.java)
-                startActivity(intent)
-
-            } else {
-
-                Toast.makeText(
-                    this,
-                    "Usuario no registrado. Regístrese.",
-                    Toast.LENGTH_LONG
-                ).show()
-
+            if (correo.isEmpty() || clave.isEmpty()) {
+                Snackbar.make(
+                    findViewById(android.R.id.content),
+                    "Complete todos los campos",
+                    Snackbar.LENGTH_SHORT
+                ).setBackgroundTint(getColor(R.color.azul_marca))
+                    .setTextColor(getColor(R.color.blanco))
+                    .show()
+                return@setOnClickListener
             }
 
+            if (correo == "admin@citamed.com" && clave == "12345") {
+                Snackbar.make(
+                    findViewById(android.R.id.content),
+                    "¡Bienvenido a CitaMed!",
+                    Snackbar.LENGTH_LONG
+                ).setBackgroundTint(getColor(R.color.verde_confirmacion))
+                    .setTextColor(getColor(R.color.blanco))
+                    .addCallback(object : Snackbar.Callback() {
+                        override fun onDismissed(snackbar: Snackbar, event: Int) {
+                            val intent = Intent(this@PageLogin, PaginaPrincipal::class.java)
+                            startActivity(intent)
+                            finish()
+                        }
+                    })
+                    .show()
+            } else {
+                Snackbar.make(
+                    findViewById(android.R.id.content),
+                    "Usuario o contraseña incorrectos",
+                    Snackbar.LENGTH_LONG
+                ).setBackgroundTint(getColor(R.color.azul_noche))
+                    .setTextColor(getColor(R.color.blanco))
+                    .show()
+            }
         }
 
         registro.setOnClickListener {
-
-
-            val intent = Intent(this, RegistroActivity::class.java)
-            startActivity(intent)
-
+            startActivity(Intent(this, RegistroActivity::class.java))
         }
-
     }
 }
