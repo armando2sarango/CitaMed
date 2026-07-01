@@ -16,6 +16,7 @@
             android:exported="false" />
         <activity
             android:name=".Login_page"
+            android:name=".RegistroActivity"
             android:exported="false" />
         <activity
             android:name=".PaginaPrincipal"
