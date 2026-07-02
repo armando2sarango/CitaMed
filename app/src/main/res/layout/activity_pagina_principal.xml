@@ -1,170 +1,312 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/lyt_login"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo_app"
     tools:context=".PaginaPrincipal">
 
-    <!-- ── HEADER: ícono + saludo + nombre ── -->
-    <ImageView
-        android:id="@+id/ivLogo"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
-        android:background="@drawable/bg_icon_rounded"
-        android:padding="10dp"
-        android:src="@drawable/calendar"
-        android:contentDescription="Logo CitaMed"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- Scrollable Content Container -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/tvSaludo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:text="Hola, bienvenid@"
-        android:textColor="@color/azul_marca"
-        android:textSize="13sp"
-        app:layout_constraintBottom_toTopOf="@id/tvNombre"
-        app:layout_constraintStart_toEndOf="@id/ivLogo"
-        app:layout_constraintTop_toTopOf="@id/ivLogo" />
-
-    <TextView
-        android:id="@+id/tvNombre"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:text="Doña Juana"
-        android:textColor="@color/azul_noche"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/ivLogo"
-        app:layout_constraintStart_toEndOf="@id/ivLogo"
-        app:layout_constraintTop_toBottomOf="@id/tvSaludo" />
-
-    <!-- ── CARD PRINCIPAL: título + descripción ── -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardInfo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="24dp"
-        app:cardBackgroundColor="@color/blanco"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivLogo">
-
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/lyt_login"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:layout_height="wrap_content">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Agendar una cita&#10;médica es muy fácil"
-                android:textColor="@color/azul_noche"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:lineSpacingExtra="4dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Solo tres pasos: elija el médico, el día y la hora. Nosotros le recordaremos su cita."
-                android:textColor="@color/texto_gris"
-                android:textSize="15sp"
-                android:lineSpacingExtra="3dp" />
-
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
-
-    <!-- ── CARD AVISO: recordatorio ── -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardAviso"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="24dp"
-        app:cardBackgroundColor="@color/azul_marca"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardInfo">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="20dp"
-            android:gravity="center_vertical">
-
+            <!-- ── HEADER: ícono + saludo + nombre ── -->
             <ImageView
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:src="@drawable/notifications"
-                android:contentDescription="Recordatorio"
-                android:tint="@color/blanco" />
+                android:id="@+id/ivLogo"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/bg_icon_rounded"
+                android:padding="10dp"
+                android:src="@drawable/calendar"
+                android:contentDescription="Logo CitaMed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
+                android:id="@+id/tvSaludo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Hola, bienvenid@"
+                android:textColor="@color/azul_marca"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toTopOf="@id/tvNombre"
+                app:layout_constraintStart_toEndOf="@id/ivLogo"
+                app:layout_constraintTop_toTopOf="@id/ivLogo" />
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Doña Juana"
+                android:textColor="@color/azul_noche"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/ivLogo"
+                app:layout_constraintStart_toEndOf="@id/ivLogo"
+                app:layout_constraintTop_toBottomOf="@id/tvSaludo" />
+
+            <!-- ── CARD PRINCIPAL: título + descripción ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardInfo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="16dp"
-                android:text="Le avisaremos por llamada o mensaje antes de su cita."
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginEnd="24dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivLogo">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Agendar una cita&#10;médica es muy fácil"
+                        android:textColor="@color/azul_noche"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Solo tres pasos: elija el médico, el día y la hora. Nosotros le recordaremos su cita."
+                        android:textColor="@color/texto_gris"
+                        android:textSize="15sp"
+                        android:lineSpacingExtra="3dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── CARD AVISO: recordatorio ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardAviso"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
+                app:cardBackgroundColor="@color/azul_marca"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardInfo">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="20dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/notifications"
+                        android:contentDescription="Recordatorio"
+                        android:tint="@color/blanco" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:text="Le avisaremos por llamada o mensaje antes de su cita."
+                        android:textColor="@color/blanco"
+                        android:textSize="15sp"
+                        android:lineSpacingExtra="3dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── BOTÓN PRINCIPAL: Agendar mi cita ── -->
+            <Button
+                android:id="@+id/btnAgendar"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="@color/azul_noche"
+                android:text="Agendar mi cita"
                 android:textColor="@color/blanco"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:stateListAnimator="@null"
+                app:cornerRadius="16dp"
+                app:layout_constraintTop_toBottomOf="@id/cardAviso"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <!-- ── BOTÓN SECUNDARIO: Llamar para ayuda ── -->
+            <Button
+                android:id="@+id/btnLlamar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="32dp"
+                android:background="@android:color/transparent"
+                android:drawableStart="@drawable/phone"
+                android:drawablePadding="8dp"
+                android:text="Llamar para ayuda"
+                android:textColor="@color/azul_marca"
                 android:textSize="15sp"
-                android:lineSpacingExtra="3dp" />
+                app:layout_constraintTop_toBottomOf="@id/btnAgendar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom App Bar with Manual Menu -->
+    <com.google.android.material.bottomappbar.BottomAppBar
+        android:id="@+id/bottom_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom"
+        android:backgroundTint="@color/blanco"
+        app:fabCradleMargin="8dp"
+        app:fabCradleRoundedCornerRadius="24dp"
+        app:fabCradleVerticalOffset="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:weightSum="5">
+
+            <!-- PENDIENTES -->
+            <LinearLayout
+                android:id="@+id/btn_menu_pending"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_pending"
+                    app:tint="@color/azul_marca" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pendientes"
+                    android:textColor="@color/azul_marca"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- RECIENTES -->
+            <LinearLayout
+                android:id="@+id/btn_menu_history"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_history"
+                    app:tint="@color/azul_marca" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recientes"
+                    android:textColor="@color/azul_marca"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- ESPACIO PARA HOME -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <!-- PERFIL -->
+            <LinearLayout
+                android:id="@+id/btn_menu_profile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_profile"
+                    app:tint="@color/azul_marca" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Perfil"
+                    android:textColor="@color/azul_marca"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- CERRAR SESION (ROJO) -->
+            <LinearLayout
+                android:id="@+id/btn_menu_logout"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_logout"
+                    app:tint="#FF0000" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cerrar Sesión"
+                    android:textColor="#FF0000"
+                    android:textSize="10sp" />
+            </LinearLayout>
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
+    </com.google.android.material.bottomappbar.BottomAppBar>
 
-    <!-- ── BOTÓN PRINCIPAL: Agendar mi cita ── -->
-    <Button
-        android:id="@+id/btnAgendar"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="@color/azul_noche"
-        android:text="Agendar mi cita"
-        android:textColor="@color/blanco"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:stateListAnimator="@null"
-        app:cornerRadius="16dp"
-        app:layout_constraintBottom_toTopOf="@id/btnLlamar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- ── BOTÓN SECUNDARIO: Llamar para ayuda ── -->
-    <Button
-        android:id="@+id/btnLlamar"
+    <!-- Raised Home Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_home"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:background="@android:color/transparent"
-        android:drawableStart="@drawable/phone"
-        android:drawablePadding="8dp"
-        android:text="Llamar para ayuda"
-        android:textColor="@color/azul_marca"
-        android:textSize="15sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:src="@drawable/ic_home"
+        android:contentDescription="Home"
+        app:backgroundTint="@color/azul_noche"
+        app:tint="@color/blanco"
+        app:layout_anchor="@id/bottom_app_bar"
+        app:maxImageSize="32dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
