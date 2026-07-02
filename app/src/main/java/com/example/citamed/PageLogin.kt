@@ -43,6 +43,7 @@ class PageLogin : AppCompatActivity() {
                     .addCallback(object : Snackbar.Callback() {
                         override fun onDismissed(snackbar: Snackbar, event: Int) {
                             val intent = Intent(this@PageLogin, PaginaPrincipal::class.java)
+                            intent.putExtra("USER_EMAIL", correo)
                             startActivity(intent)
                             finish()
                         }
