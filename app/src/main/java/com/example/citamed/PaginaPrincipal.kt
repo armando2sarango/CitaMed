@@ -2,7 +2,9 @@ package com.example.citamed
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -21,23 +23,54 @@ class PaginaPrincipal : AppCompatActivity() {
             insets
         }
 
-        val email = intent.getStringExtra("USER_EMAIL")
-        findViewById<TextView>(R.id.tvNombre).text = email ?: "Usuario"
+        val nombre = intent.getStringExtra("USER_NOMBRE")
+        val apellido = intent.getStringExtra("USER_APELLIDO")
+        val nombreCompleto = listOfNotNull(nombre, apellido)
+            .joinToString(" ")
+            .ifBlank { "Usuario" }
+        findViewById<TextView>(R.id.tvNombre).text = nombreCompleto
 
         val fabHome = findViewById<FloatingActionButton>(R.id.fab_home)
         fabHome.setOnClickListener {
-            // Acción para el botón Home (ya estamos aquí)
         }
 
-        // Listeners para el menú manual
+        // ── MENÚ DE 3 PUNTOS (arriba a la derecha) ──
+        findViewById<ImageView>(R.id.btnMenuOpciones).setOnClickListener { v ->
+            val popup = PopupMenu(this, v)
+            popup.menuInflater.inflate(R.menu.menu_opciones, popup.menu)
+
+            popup.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.opc_citas -> {
+                        // abrir Mis citas
+                        true
+                    }
+                    R.id.opc_historial -> {
+                        // abrir Historial
+                        true
+                    }
+                    R.id.opc_perfil -> {
+                        // abrir Perfil
+                        true
+                    }
+                    R.id.opc_cerrar -> {
+                        val intent = Intent(this, PageLogin::class.java)
+                        startActivity(intent)
+                        finish()
+                        true
+                    }
+                    else -> false
+                }
+            }
+            popup.show()
+        }
+
+        // Acciones del menu
         findViewById<LinearLayout>(R.id.btn_menu_pending).setOnClickListener {
-            // Acción Pendientes
         }
         findViewById<LinearLayout>(R.id.btn_menu_history).setOnClickListener {
-            // Acción Recientes
         }
         findViewById<LinearLayout>(R.id.btn_menu_profile).setOnClickListener {
-            // Acción Perfil
         }
         findViewById<LinearLayout>(R.id.btn_menu_logout).setOnClickListener {
             val intent = Intent(this, PageLogin::class.java)

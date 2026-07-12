@@ -19,17 +19,15 @@
             android:id="@+id/lyt_login"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-
-            <!-- ── HEADER: ícono + saludo + nombre ── -->
+            <!-- ── HEADER: logo + saludo + nombre ── -->
             <ImageView
                 android:id="@+id/ivLogo"
-                android:layout_width="48dp"
+                android:layout_width="72dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/bg_icon_rounded"
-                android:padding="10dp"
-                android:src="@drawable/calendar"
+                android:src="@drawable/citamedlogo3"
+                android:scaleType="fitCenter"
                 android:contentDescription="Logo CitaMed"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -180,6 +178,23 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
 
+            <!-- ── BOTÓN MENÚ (3 puntos) ── -->
+            <ImageView
+                android:id="@+id/btnMenuOpciones"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="20dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_more_vert"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Más opciones"
+                app:tint="@color/azul_noche"
+                app:layout_constraintTop_toTopOf="@id/ivLogo"
+                app:layout_constraintBottom_toBottomOf="@id/ivLogo"
+                app:layout_constraintEnd_toEndOf="parent" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -217,7 +232,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pendientes"
+                    android:text="Mis citas"
                     android:textColor="@color/azul_marca"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -234,12 +249,12 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_history"
+                    android:src="@drawable/ic_articulo"
                     app:tint="@color/azul_marca" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Recientes"
+                    android:text="Historial"
                     android:textColor="@color/azul_marca"
                     android:textSize="10sp" />
             </LinearLayout>
