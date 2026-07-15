@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.CitaMed" parent="Theme.MaterialComponents.Light.NoActionBar" />
+
+    <!-- Etiqueta de día de la semana (L M M J V S D) en el calendario de horarios -->
+    <style name="DiaSemanaHeader">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/texto_gris</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>
