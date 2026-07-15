@@ -1,3 +1,11 @@
+import java.util.Properties
+import java.io.FileInputStream
+val localProps = Properties().apply {
+    val localPropsFile = rootProject.file("local.properties")
+    if (localPropsFile.exists()) {
+        load(FileInputStream(localPropsFile))
+    }
+}
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -17,6 +25,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "RESEND_API_KEY", "\"${localProps["RESEND_API_KEY"]}\"")
+        buildConfigField("String", "RESEND_FROM_EMAIL", "\"${localProps["RESEND_FROM_EMAIL"]}\"")
+        buildConfigField("String", "RESEND_FROM_NAME", "\"${localProps["RESEND_FROM_NAME"]}\"")
     }
 
     buildTypes {
@@ -40,6 +52,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -64,6 +77,11 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     //bycryp
     implementation("org.mindrot:jbcrypt:0.4")
+
+    // Retrofit para envío de correos (Resend)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
     testImplementation(libs.junit)
 

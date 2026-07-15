@@ -10,12 +10,14 @@ import com.example.citamed.data.Especialidad
 import com.example.citamed.data.Horario
 import com.example.citamed.data.Medico
 import com.example.citamed.data.MedicoEspecialidad
+import com.example.citamed.data.PasswordResetCode
 import com.example.citamed.data.Usuario
 import com.example.citamed.daos.CitaDao
 import com.example.citamed.daos.EspecialidadDao
 import com.example.citamed.daos.HorarioDao
 import com.example.citamed.daos.MedicoDao
 import com.example.citamed.daos.MedicoEspecialidadDao
+import com.example.citamed.daos.PasswordResetCodeDao
 import com.example.citamed.daos.UsuarioDao
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,9 +30,10 @@ import kotlinx.coroutines.launch
         Medico::class,
         MedicoEspecialidad::class,
         Horario::class,
-        Cita::class
+        Cita::class,
+        PasswordResetCode::class
     ],
-    version = 1
+    version = 2
 )
 abstract class CitaMedDatabase : RoomDatabase() {
 
@@ -40,6 +43,7 @@ abstract class CitaMedDatabase : RoomDatabase() {
     abstract fun medicoEspecialidadDao(): MedicoEspecialidadDao
     abstract fun horarioDao(): HorarioDao
     abstract fun citaDao(): CitaDao
+    abstract fun passwordResetCodeDao(): PasswordResetCodeDao
 
     companion object {
         @Volatile
@@ -52,10 +56,10 @@ abstract class CitaMedDatabase : RoomDatabase() {
                     CitaMedDatabase::class.java,
                     "citamed.db"
                 )
+                    .fallbackToDestructiveMigration()
                     .addCallback(object : Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
-                            // Se ejecuta UNA sola vez, cuando la base se crea por primera vez
                             CoroutineScope(Dispatchers.IO).launch {
                                 precargarDatos(getInstance(context))
                             }

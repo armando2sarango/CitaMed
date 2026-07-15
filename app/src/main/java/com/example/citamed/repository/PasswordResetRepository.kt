@@ -1,0 +1,52 @@
+// PasswordResetRepository.kt
+package com.example.citamed.repository
+
+import com.example.citamed.daos.PasswordResetCodeDao
+import com.example.citamed.daos.UsuarioDao
+import com.example.citamed.data.PasswordResetCode
+import com.example.citamed.email.EmailService
+
+class PasswordResetRepository(
+    private val usuarioDao: UsuarioDao,
+    private val codeDao: PasswordResetCodeDao,
+    private val emailService: EmailService = EmailService()
+) {
+
+    suspend fun solicitarCodigo(email: String): Result<Unit> {
+        val usuario = usuarioDao.buscarPorCorreo(email)
+            ?: return Result.failure(Exception("No existe una cuenta con ese correo"))
+
+        val codigo = (100000..999999).random().toString()
+        val expiracion = System.currentTimeMillis() + (15 * 60 * 1000L)
+
+        codeDao.eliminarCodigosDeUsuario(usuario.id)
+        codeDao.insert(
+            PasswordResetCode(usuario_id = usuario.id, codigo = codigo, expira_en = expiracion)
+        )
+
+        emailService.enviarCodigoRecuperacion(usuario.email, codigo)
+        return Result.success(Unit)
+    }
+
+    suspend fun validarCodigoYCambiarPassword(
+        email: String,
+        codigoIngresado: String,
+        nuevaPasswordHash: String
+    ): Result<Unit> {
+        val usuario = usuarioDao.buscarPorCorreo(email)
+            ?: return Result.failure(Exception("Usuario no encontrado"))
+
+        val registro = codeDao.buscarCodigoValido(usuario.id, codigoIngresado)
+            ?: return Result.failure(Exception("Código inválido"))
+
+        if (registro.expira_en < System.currentTimeMillis()) {
+            return Result.failure(Exception("El código expiró, solicita uno nuevo"))
+        }
+
+        codeDao.marcarComoUsado(registro.id)
+        usuarioDao.actualizarPassword(usuario.id, nuevaPasswordHash)
+        emailService.enviarConfirmacionCambioPassword(usuario.email, usuario.first_name)
+
+        return Result.success(Unit)
+    }
+}
