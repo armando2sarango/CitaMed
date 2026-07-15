@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- El fondo se mantiene transparente o blanco -->
+    <solid android:color="@android:color/transparent" />
+
+    <!-- Aquí defines el color y el grosor del borde -->
+    <stroke
+        android:width="2dp"
+        android:color="@color/verde_confirmacion" /> <!-- Cambia por @color/verde_confirmacion si lo quieres verde -->
+
+    <!-- El radio de las esquinas redondeadas -->
+    <corners android:radius="18dp" />
+</shape>
