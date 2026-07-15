@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Fondo del círculo (Verde muy claro/menta) -->
+    <path
+        android:fillColor="#E8F5E9"
+        android:pathData="M50,50m-45,0a45,45 0,1 1,90 0a45,45 0,1 1,-90 0"/>
+
+    <!-- Borde del círculo (Verde confirmación oscuro) -->
+    <path
+        android:strokeColor="@color/verde_confirmacion"
+        android:strokeWidth="3"
+        android:pathData="M50,50m-45,0a45,45 0,1 1,90 0a45,45 0,1 1,-90 0"/>
+
+    <!-- El símbolo del visto (Check negro/azul noche) -->
+    <path
+        android:strokeColor="@color/azul_noche"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35,52 L45,62 L65,38"/>
+</vector>

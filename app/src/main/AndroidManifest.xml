@@ -13,6 +13,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CitaMed">
         <activity
+            android:name=".CitaReservada"
+            android:exported="false" />
+        <activity
+            android:name=".ConfirmarCita"
+            android:exported="false" />
+        <activity
             android:name=".SeleccionFechaHoraActivity"
             android:exported="false" />
         <activity
