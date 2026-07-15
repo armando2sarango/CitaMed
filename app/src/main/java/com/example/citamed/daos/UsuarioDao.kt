@@ -14,4 +14,10 @@ interface UsuarioDao {
     // Trae al usuario por su correo. Se usa en el login y para validar el registro.
     @Query("SELECT * FROM usuarios WHERE email = :correo LIMIT 1")
     suspend fun buscarPorCorreo(correo: String): Usuario?
+
+    @Query("SELECT * FROM usuarios WHERE email = :email LIMIT 1")
+    suspend fun buscarPorEmail(email: String): Usuario?
+
+    @Query("UPDATE usuarios SET password = :nuevaPassword WHERE id = :id")
+    suspend fun actualizarPassword(id: String, nuevaPassword: String)
 }

@@ -29,7 +29,10 @@ class PageLogin : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.txt_pswLogin)
         val login = findViewById<Button>(R.id.bt_Login)
         val registro = findViewById<TextView>(R.id.txt_cuenta)
-
+        val olvido = findViewById<TextView>(R.id.txt_olvido)
+        olvido.setOnClickListener {
+            startActivity(Intent(this, RecuperarPasswordActivity::class.java))
+        }
         login.setOnClickListener {
             val correo = mail.text.toString().trim()
             val clave = password.text.toString().trim()
