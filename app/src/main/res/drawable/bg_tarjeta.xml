@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- El color de fondo gris/crema suave que se ve en tu imagen -->
+    <solid android:color="#E3E2CA" />
+    <!-- Radio de las esquinas redondeadas -->
+    <corners android:radius="16dp" />
+</shape>
