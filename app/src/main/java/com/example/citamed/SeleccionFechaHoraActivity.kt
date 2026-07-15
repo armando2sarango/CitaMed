@@ -402,39 +402,63 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
             return
         }
 
+        //MODIFICACION DONDE GUARDA LOS DATOS
+        val intent = Intent(this, ConfirmarCita::class.java)
+
+        intent.putExtra("USER_ID", userId)
+        intent.putExtra("USER_NOMBRE", userNombre)
+        intent.putExtra("USER_APELLIDO", userApellido)
+
+        intent.putExtra("HORARIO_ID", horarioId)
+
+        intent.putExtra("ESPECIALIDAD", especialidadNombre)
+
+        intent.putExtra(
+            "MEDICO",
+            "Dr(a). ${medicoActual.first_name} ${medicoActual.last_name}"
+        )
+
+        intent.putExtra("CONSULTORIO", medicoActual.consultorio)
+
+        intent.putExtra("FECHA", millis)
+
+        startActivity(intent)
+
+        //--------------------------------------------
+
         btnConfirmar.isEnabled = false
 
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                db.citaDao().insertar(
-                    Cita(
-                        usuario_id = userId,
-                        horario_id = horarioId,
-                        consultorio = medicoActual.consultorio,
-                        fecha = millis
-                    )
-                )
-            }
+//        lifecycleScope.launch {
+//            withContext(Dispatchers.IO) {
+//                db.citaDao().insertar(
+//                    Cita(
+//                        usuario_id = userId,
+//                        horario_id = horarioId,
+//                        consultorio = medicoActual.consultorio,
+//                        fecha = millis
+//                    )
+//                )
+//            }
 
-            Snackbar.make(
-                findViewById(android.R.id.content),
-                "¡Cita agendada correctamente!",
-                Snackbar.LENGTH_LONG
-            ).setBackgroundTint(getColor(R.color.verde_confirmacion))
-                .setTextColor(getColor(R.color.blanco))
-                .addCallback(object : Snackbar.Callback() {
-                    override fun onDismissed(snackbar: Snackbar, event: Int) {
-                        val intent = Intent(this@SeleccionFechaHoraActivity, PaginaPrincipal::class.java)
-                        intent.putExtra("USER_ID", userId)
-                        intent.putExtra("USER_NOMBRE", userNombre)
-                        intent.putExtra("USER_APELLIDO", userApellido)
-                        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-                        startActivity(intent)
-                        finish()
-                    }
-                })
-                .show()
-        }
+//            Snackbar.make(
+//                findViewById(android.R.id.content),
+//                "¡Cita agendada correctamente!",
+//                Snackbar.LENGTH_LONG
+//            ).setBackgroundTint(getColor(R.color.verde_confirmacion))
+//                .setTextColor(getColor(R.color.blanco))
+//                .addCallback(object : Snackbar.Callback() {
+//                    override fun onDismissed(snackbar: Snackbar, event: Int) {
+//                        val intent = Intent(this@SeleccionFechaHoraActivity, PaginaPrincipal::class.java)
+//                        intent.putExtra("USER_ID", userId)
+//                        intent.putExtra("USER_NOMBRE", userNombre)
+//                        intent.putExtra("USER_APELLIDO", userApellido)
+//                        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+//                        startActivity(intent)
+//                        finish()
+//                    }
+//                })
+//                .show()
+//        }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()

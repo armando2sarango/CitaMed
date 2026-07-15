@@ -148,7 +148,7 @@
     <LinearLayout
         android:id="@+id/lyt_especialidad"
         android:layout_width="380dp"
-        android:layout_height="84dp"
+        android:layout_height="80dp"
         android:background="@drawable/bg_tarjeta"
         android:gravity="center_vertical"
         android:orientation="horizontal"
