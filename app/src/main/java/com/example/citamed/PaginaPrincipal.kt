@@ -2,6 +2,7 @@ package com.example.citamed
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupMenu
@@ -25,6 +26,7 @@ class PaginaPrincipal : AppCompatActivity() {
 
         val nombre = intent.getStringExtra("USER_NOMBRE")
         val apellido = intent.getStringExtra("USER_APELLIDO")
+        val userEmail = intent.getStringExtra("USER_EMAIL")
         val nombreCompleto = listOfNotNull(nombre, apellido)
             .joinToString(" ")
             .ifBlank { "Usuario" }
@@ -32,6 +34,18 @@ class PaginaPrincipal : AppCompatActivity() {
 
         val fabHome = findViewById<FloatingActionButton>(R.id.fab_home)
         fabHome.setOnClickListener {
+        }
+
+        // ── BOTÓN AGENDAR CITA ──
+        findViewById<Button>(R.id.btnAgendar).setOnClickListener {
+            val intentNext = Intent(this, SeleccionEspecialidadActivity::class.java)
+            // Pasar los datos del usuario para el flujo de la cita
+            val currentUserId = intent.getStringExtra("USER_ID")
+            intentNext.putExtra("USER_ID", currentUserId)
+            intentNext.putExtra("USER_NOMBRE", nombre)
+            intentNext.putExtra("USER_APELLIDO", apellido)
+            intentNext.putExtra("USER_EMAIL", userEmail)
+            startActivity(intentNext)
         }
 
         // ── MENÚ DE 3 PUNTOS (arriba a la derecha) ──
@@ -50,7 +64,9 @@ class PaginaPrincipal : AppCompatActivity() {
                         true
                     }
                     R.id.opc_perfil -> {
-                        // abrir Perfil
+                        val intent = Intent(this, ProfileActivity::class.java)
+                        intent.putExtra("USER_EMAIL", userEmail)
+                        startActivity(intent)
                         true
                     }
                     R.id.opc_cerrar -> {
@@ -67,10 +83,22 @@ class PaginaPrincipal : AppCompatActivity() {
 
         // Acciones del menu
         findViewById<LinearLayout>(R.id.btn_menu_pending).setOnClickListener {
+            val intentNext = Intent(this, MisCitasActivity::class.java)
+            intentNext.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+            intentNext.putExtra("USER_NOMBRE", nombre)
+            intentNext.putExtra("USER_APELLIDO", apellido)
+            intentNext.putExtra("USER_EMAIL", userEmail)
+            startActivity(intentNext)
         }
         findViewById<LinearLayout>(R.id.btn_menu_history).setOnClickListener {
         }
         findViewById<LinearLayout>(R.id.btn_menu_profile).setOnClickListener {
+            val intentNext = Intent(this, ProfileActivity::class.java)
+            intentNext.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+            intentNext.putExtra("USER_EMAIL", userEmail)
+            intentNext.putExtra("USER_NOMBRE", nombre)
+            intentNext.putExtra("USER_APELLIDO", apellido)
+            startActivity(intentNext)
         }
         findViewById<LinearLayout>(R.id.btn_menu_logout).setOnClickListener {
             val intent = Intent(this, PageLogin::class.java)

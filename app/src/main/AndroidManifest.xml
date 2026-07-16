@@ -34,7 +34,13 @@
             android:name=".PageLogin"
             android:exported="false" />
         <activity
+            android:name=".MisCitasActivity"
+            android:exported="false" />
+        <activity
             android:name=".RegistroActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfileActivity"
             android:exported="false" />
         <activity
             android:name=".PaginaPrincipal"

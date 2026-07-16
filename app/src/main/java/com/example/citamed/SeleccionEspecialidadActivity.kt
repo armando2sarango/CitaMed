@@ -73,9 +73,17 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
     }
     private fun cargarEspecialidades() {
         lifecycleScope.launch {
-            val especialidades = withContext(Dispatchers.IO) {
+            var especialidades = withContext(Dispatchers.IO) {
                 db.especialidadDao().obtenerTodas()
             }
+
+            if (especialidades.isEmpty()) {
+                withContext(Dispatchers.IO) {
+                    com.example.citamed.Database.precargarDatos(db)
+                    especialidades = db.especialidadDao().obtenerTodas()
+                }
+            }
+
             txtCargando.visibility = View.GONE
             if (especialidades.isEmpty()) {
                 txtCargando.visibility = View.VISIBLE
@@ -197,6 +205,7 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
             intent.putExtra("USER_ID", userId)
             intent.putExtra("USER_NOMBRE", userNombre)
             intent.putExtra("USER_APELLIDO", userApellido)
+            intent.putExtra("USER_EMAIL", intent.getStringExtra("USER_EMAIL")) // Asegurar que el email pase
             intent.putExtra("ESPECIALIDAD_ID", especialidad.id)
             intent.putExtra("ESPECIALIDAD_NOMBRE", especialidad.nombre)
             intent.putExtra("MEDICO_ID", medico.id)
