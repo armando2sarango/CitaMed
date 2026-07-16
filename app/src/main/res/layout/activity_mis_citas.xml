@@ -21,17 +21,15 @@
             android:background="@color/blanco"
             android:paddingHorizontal="16dp">
 
-            <ImageButton
-                android:id="@+id/btnBack"
-                android:layout_width="48dp"
+            <ImageView
+                android:layout_width="72dp"
                 android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_back_arrow"
-                android:contentDescription="Regresar"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:src="@drawable/citamedlogo3"
+                android:scaleType="fitCenter"
+                android:contentDescription="CitaMed"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:tint="@color/azul_marca" />
+                app:layout_constraintBottom_toBottomOf="parent" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -44,16 +42,6 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="48dp"
-                android:src="@drawable/citamedlogo3"
-                android:scaleType="fitCenter"
-                android:contentDescription="Logo"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.appbar.AppBarLayout>

@@ -35,6 +35,7 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
     private var userId: String = ""
     private var userNombre: String = ""
     private var userApellido: String = ""
+    private var userEmail: String = ""
 
     private var tarjetaSeleccionada: LinearLayout? = null
     private var navegando = false
@@ -49,6 +50,8 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
         userId = intent.getStringExtra("USER_ID") ?: ""
         userNombre = intent.getStringExtra("USER_NOMBRE") ?: ""
         userApellido = intent.getStringExtra("USER_APELLIDO") ?: ""
+        userEmail = intent.getStringExtra("USER_EMAIL") ?: ""
+
 
         contenedor = findViewById(R.id.containerEspecialidades)
         txtCargando = findViewById(R.id.txtCargando)
@@ -63,6 +66,12 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
         }
 
         cargarEspecialidades()
+        findViewById<TextView>(R.id.txtAyuda).setOnClickListener {
+            AyudaDialog.mostrar(
+                this,
+                "Toque la especialidad que necesita. Si no está seguro, elija Medicina general."
+            )
+        }
     }
     override fun onResume() {
         super.onResume()
@@ -201,15 +210,15 @@ class SeleccionEspecialidadActivity : AppCompatActivity() {
             // Pequeña pausa para que se note la selección antes de avanzar
             delay(350)
 
-            val intent = Intent(this@SeleccionEspecialidadActivity, SeleccionFechaHoraActivity::class.java)
-            intent.putExtra("USER_ID", userId)
-            intent.putExtra("USER_NOMBRE", userNombre)
-            intent.putExtra("USER_APELLIDO", userApellido)
-            intent.putExtra("USER_EMAIL", intent.getStringExtra("USER_EMAIL")) // Asegurar que el email pase
-            intent.putExtra("ESPECIALIDAD_ID", especialidad.id)
-            intent.putExtra("ESPECIALIDAD_NOMBRE", especialidad.nombre)
-            intent.putExtra("MEDICO_ID", medico.id)
-            startActivity(intent)
+            val siguiente = Intent(this@SeleccionEspecialidadActivity, SeleccionFechaHoraActivity::class.java)
+            siguiente.putExtra("USER_ID", userId)
+            siguiente.putExtra("USER_NOMBRE", userNombre)
+            siguiente.putExtra("USER_APELLIDO", userApellido)
+            siguiente.putExtra("USER_EMAIL", userEmail)
+            siguiente.putExtra("ESPECIALIDAD_ID", especialidad.id)
+            siguiente.putExtra("ESPECIALIDAD_NOMBRE", especialidad.nombre)
+            siguiente.putExtra("MEDICO_ID", medico.id)
+            startActivity(siguiente)
         }
     }
 

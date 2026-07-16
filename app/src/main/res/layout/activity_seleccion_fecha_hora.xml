@@ -8,7 +8,7 @@
     android:background="@color/fondo_app"
     tools:context=".SeleccionFechaHoraActivity">
 
-    <!-- ── HEADER + BARRA DE PROGRESO (paso 3 de 4) ── -->
+    <!-- ── HEADER + BARRA DE PROGRESO (paso 2 de 3) ── -->
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
@@ -17,15 +17,32 @@
         android:background="@color/azul_noche"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:paddingTop="48dp"
+        android:paddingTop="32dp"
         android:paddingBottom="20dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
+        <ImageView
+            android:id="@+id/ivLogoHeader"
+            android:layout_width="72dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/citamedlogo3"
+            android:scaleType="fitStart"
+            android:contentDescription="CitaMed" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Paso 2 de 3"
+            android:textColor="@color/azul_claro"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="¿Qué día y hora prefiere?"
             android:textColor="@color/blanco"
             android:textSize="22sp"
@@ -57,14 +74,6 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:background="@drawable/bg_pill_step"
-                android:backgroundTint="@color/azul_noche" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:background="@drawable/bg_pill_step"
                 android:backgroundTint="@color/azul_claro" />
 
@@ -88,13 +97,80 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <TextView
-                android:id="@+id/txtMedicoEspecialidad"
+            <!-- ── TARJETA MÉDICO (seleccionable) ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardMedico"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Buscando médico disponible..."
-                android:textColor="@color/texto_gris"
-                android:textSize="14sp" />
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="72dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="14dp"
+                        app:srcCompat="@drawable/ic_especialidad"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Su médico"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txtMedicoNombre"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Buscando médico disponible..."
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtMedicoEspecialidad"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/txtCambiarMedico"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cambiar"
+                        android:textColor="@color/azul_marca"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
             <!-- ── TARJETA CALENDARIO ── -->
             <androidx.cardview.widget.CardView
@@ -120,8 +196,8 @@
 
                         <TextView
                             android:id="@+id/btnMesAnterior"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:gravity="center"
                             android:text="‹"
                             android:textColor="@color/azul_noche"
@@ -144,8 +220,8 @@
 
                         <TextView
                             android:id="@+id/btnMesSiguiente"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
                             android:gravity="center"
                             android:text="›"
                             android:textColor="@color/azul_noche"
@@ -183,6 +259,15 @@
                         android:layout_marginTop="4dp"
                         android:columnCount="7" />
 
+                    <!-- Explica por qué hay días apagados (recomendación de las pruebas) -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Los días en gris no tienen turnos libres con este médico."
+                        android:textColor="@color/texto_gris"
+                        android:textSize="14sp" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -193,7 +278,7 @@
                 android:layout_marginTop="24dp"
                 android:text="HORAS DISPONIBLES"
                 android:textColor="@color/texto_gris"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.08" />
 
@@ -204,7 +289,7 @@
                 android:layout_marginTop="12dp"
                 android:text="Elija una fecha para ver las horas disponibles."
                 android:textColor="@color/texto_gris"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:visibility="gone" />
 
             <GridLayout
@@ -214,7 +299,7 @@
                 android:layout_marginTop="12dp"
                 android:columnCount="2" />
 
-            <!-- ── CONFIRMAR ── -->
+            <!-- ── CONTINUAR ── -->
             <Button
                 android:id="@+id/btnConfirmar"
                 android:layout_width="match_parent"
@@ -222,9 +307,10 @@
                 android:layout_marginTop="24dp"
                 android:backgroundTint="@color/verde_confirmacion"
                 android:stateListAnimator="@null"
-                android:text="Confirmar cita"
+                android:text="Continuar"
+                android:textAllCaps="false"
                 android:textColor="@color/blanco"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:visibility="gone"
                 app:cornerRadius="16dp" />

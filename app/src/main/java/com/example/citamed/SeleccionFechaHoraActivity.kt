@@ -8,11 +8,12 @@ import android.view.View
 import android.widget.Button
 import android.widget.GridLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.citamed.Database.CitaMedDatabase
-import com.example.citamed.data.Cita
 import com.example.citamed.data.Horario
 import com.example.citamed.data.Medico
 import com.google.android.material.snackbar.Snackbar
@@ -24,8 +25,9 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Paso 3 de 4 del flujo de "Agendar cita": el usuario elige el día y la hora
- * según los horarios reales del médico asignado para la especialidad elegida.
+ * Paso 2 de 3 del flujo de "Agendar cita".
+ * El usuario elige su médico (viene uno por defecto), el día y la hora,
+ * según los horarios reales del médico para la especialidad elegida.
  */
 class SeleccionFechaHoraActivity : AppCompatActivity() {
 
@@ -50,7 +52,10 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
 
     private lateinit var db: CitaMedDatabase
 
+    private lateinit var cardMedico: CardView
+    private lateinit var txtMedicoNombre: TextView
     private lateinit var txtMedicoEspecialidad: TextView
+    private lateinit var txtCambiarMedico: TextView
     private lateinit var txtMesAno: TextView
     private lateinit var gridCalendario: GridLayout
     private lateinit var containerHoras: GridLayout
@@ -60,12 +65,18 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
     private var userId = ""
     private var userNombre = ""
     private var userApellido = ""
+
+
     private var especialidadId = ""
     private var especialidadNombre = ""
     private var medicoId = ""
 
+    // ── Médicos ──
+    private var medicos: List<Medico> = emptyList()
     private var medico: Medico? = null
+
     private val horarioPorDia = mutableMapOf<Int, Horario>()
+    private var userEmail = ""
 
     private val mesMostrado: Calendar = Calendar.getInstance()
     private var fechaSeleccionada: Calendar? = null
@@ -80,7 +91,7 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         setContentView(R.layout.activity_seleccion_fecha_hora)
 
         db = CitaMedDatabase.getInstance(this)
-
+        userEmail = intent.getStringExtra("USER_EMAIL") ?: ""
         userId = intent.getStringExtra("USER_ID") ?: ""
         userNombre = intent.getStringExtra("USER_NOMBRE") ?: ""
         userApellido = intent.getStringExtra("USER_APELLIDO") ?: ""
@@ -88,7 +99,10 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         especialidadNombre = intent.getStringExtra("ESPECIALIDAD_NOMBRE") ?: ""
         medicoId = intent.getStringExtra("MEDICO_ID") ?: ""
 
+        cardMedico = findViewById(R.id.cardMedico)
+        txtMedicoNombre = findViewById(R.id.txtMedicoNombre)
         txtMedicoEspecialidad = findViewById(R.id.txtMedicoEspecialidad)
+        txtCambiarMedico = findViewById(R.id.txtCambiarMedico)
         txtMesAno = findViewById(R.id.txtMesAno)
         gridCalendario = findViewById(R.id.gridCalendario)
         containerHoras = findViewById(R.id.containerHoras)
@@ -97,11 +111,10 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.txtRegresar).setOnClickListener { finish() }
         findViewById<TextView>(R.id.txtAyuda).setOnClickListener {
-            Snackbar.make(
-                findViewById(android.R.id.content),
-                "Elija primero el día y luego una hora disponible para su cita.",
-                Snackbar.LENGTH_LONG
-            ).show()
+            AyudaDialog.mostrar(
+                this,
+                "Primero toque el día que prefiera en el calendario. Después aparecerán las horas libres y toca la que le convenga."
+            )
         }
 
         findViewById<TextView>(R.id.btnMesAnterior).setOnClickListener { cambiarMes(-1) }
@@ -129,30 +142,78 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         renderCalendario()
     }
 
+    // ═══════════════════════════════════════════════════════════
+    //  MÉDICOS
+    // ═══════════════════════════════════════════════════════════
+
     private fun cargarDatosIniciales() {
         lifecycleScope.launch {
-            val medicoEncontrado = withContext(Dispatchers.IO) {
-                db.medicoDao().obtenerPorId(medicoId)
-            }
-            val horarios = withContext(Dispatchers.IO) {
-                db.horarioDao().obtenerPorMedicoYEspecialidad(medicoId, especialidadId)
+            // Trae TODOS los médicos que atienden esta especialidad
+            medicos = withContext(Dispatchers.IO) {
+                db.medicoDao().obtenerPorEspecialidad(especialidadId)
             }
 
-            medico = medicoEncontrado
+            if (medicos.isEmpty()) {
+                txtMedicoNombre.text = "No hay médicos disponibles"
+                txtMedicoEspecialidad.text = especialidadNombre
+                txtSinHoras.visibility = View.VISIBLE
+                txtSinHoras.text = "Por ahora no hay médicos para esta especialidad."
+                return@launch
+            }
+
+            // Por defecto: el que vino de la pantalla anterior; si no, el primero
+            medico = medicos.firstOrNull { it.id == medicoId } ?: medicos[0]
+
+            // "Cambiar" solo si de verdad hay más de un médico
+            if (medicos.size > 1) {
+                txtCambiarMedico.visibility = View.VISIBLE
+                cardMedico.setOnClickListener { mostrarDialogoMedicos() }
+                txtCambiarMedico.setOnClickListener { mostrarDialogoMedicos() }
+            } else {
+                txtCambiarMedico.visibility = View.GONE
+                cardMedico.isClickable = false
+            }
+
+            aplicarMedico(medico!!)
+        }
+    }
+
+    private fun mostrarDialogoMedicos() {
+        val nombres = medicos
+            .map { "Dr(a). ${it.first_name} ${it.last_name}" }
+            .toTypedArray()
+        val actual = medicos.indexOf(medico)
+
+        AlertDialog.Builder(this)
+            .setTitle("Elija su médico")
+            .setSingleChoiceItems(nombres, actual) { dialog, cual ->
+                dialog.dismiss()
+                if (medicos[cual].id != medico?.id) {
+                    medico = medicos[cual]
+                    aplicarMedico(medico!!)
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    /** Carga los horarios del médico dado y reinicia la selección de día y hora. */
+    private fun aplicarMedico(medicoActual: Medico) {
+        txtMedicoNombre.text = "Dr(a). ${medicoActual.first_name} ${medicoActual.last_name}"
+        txtMedicoEspecialidad.text = especialidadNombre
+
+        // Otro médico = otra agenda. La fecha y hora anteriores ya no valen.
+        limpiarSeleccion()
+        containerHoras.removeAllViews()
+
+        lifecycleScope.launch {
+            val horarios = withContext(Dispatchers.IO) {
+                db.horarioDao().obtenerPorMedicoYEspecialidad(medicoActual.id, especialidadId)
+            }
 
             horarioPorDia.clear()
             horarios.forEach { horario ->
-                val weekday = diaSemanaAWeekday[horario.dia]
-                if (weekday != null) {
-                    horarioPorDia[weekday] = horario
-                }
-            }
-
-            if (medicoEncontrado != null) {
-                txtMedicoEspecialidad.text =
-                    "Dr(a). ${medicoEncontrado.first_name} ${medicoEncontrado.last_name} · $especialidadNombre"
-            } else {
-                txtMedicoEspecialidad.text = especialidadNombre
+                diaSemanaAWeekday[horario.dia]?.let { horarioPorDia[it] = horario }
             }
 
             if (horarioPorDia.isEmpty()) {
@@ -162,17 +223,33 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
                 return@launch
             }
 
-            renderCalendario()
-
             val primeraFecha = encontrarPrimeraFechaDisponible()
             if (primeraFecha != null) {
                 mesMostrado.set(Calendar.YEAR, primeraFecha.get(Calendar.YEAR))
                 mesMostrado.set(Calendar.MONTH, primeraFecha.get(Calendar.MONTH))
                 renderCalendario()
                 seleccionarFecha(primeraFecha)
+            } else {
+                renderCalendario()
             }
         }
     }
+
+    private fun limpiarSeleccion() {
+        fechaSeleccionada = null
+        horarioIdSeleccionado = null
+        fechaHoraSeleccionadaMillis = null
+        franjaSeleccionada = null
+        vistaHoraSeleccionada = null
+        btnConfirmar.visibility = View.GONE
+        btnConfirmar.isEnabled = true
+        txtSinHoras.visibility = View.VISIBLE
+        txtSinHoras.text = "Elija una fecha para ver las horas disponibles."
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    //  CALENDARIO
+    // ═══════════════════════════════════════════════════════════
 
     private fun encontrarPrimeraFechaDisponible(): Calendar? {
         val fecha = Calendar.getInstance()
@@ -302,6 +379,10 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         cargarHorasDisponibles(fechaSeleccionada!!)
     }
 
+    // ═══════════════════════════════════════════════════════════
+    //  HORAS
+    // ═══════════════════════════════════════════════════════════
+
     private fun cargarHorasDisponibles(fecha: Calendar) {
         val horario = horarioPorDia[fecha.get(Calendar.DAY_OF_WEEK)]
         containerHoras.removeAllViews()
@@ -326,6 +407,9 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
                 val ocupado = withContext(Dispatchers.IO) {
                     db.citaDao().contarCitasEnHorario(horario.id, millis) > 0
                 }
+
+                // El usuario pudo cambiar de médico o de día mientras consultábamos
+                if (fechaSeleccionada?.timeInMillis != fecha.timeInMillis) return@launch
 
                 containerHoras.addView(
                     crearChipHora(franja, millis, horario.id, disponible = !ocupado)
@@ -384,9 +468,13 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         fechaHoraSeleccionadaMillis = millis
         horarioIdSeleccionado = horarioId
 
-        btnConfirmar.text = "Confirmar cita · ${franja.etiqueta}"
+        btnConfirmar.text = "Continuar · ${franja.etiqueta}"
         btnConfirmar.visibility = View.VISIBLE
     }
+
+    // ═══════════════════════════════════════════════════════════
+    //  PASAR AL PASO 3
+    // ═══════════════════════════════════════════════════════════
 
     private fun confirmarCita() {
         val horarioId = horarioIdSeleccionado
@@ -396,7 +484,7 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         if (horarioId == null || millis == null || medicoActual == null) {
             Snackbar.make(
                 findViewById(android.R.id.content),
-                "Elija un día y una hora antes de confirmar.",
+                "Elija un día y una hora antes de continuar.",
                 Snackbar.LENGTH_LONG
             ).show()
             return
@@ -411,64 +499,28 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
             return
         }
 
-        //MODIFICACION DONDE GUARDA LOS DATOS
-        val intent = Intent(this, ConfirmarCita::class.java)
+        val siguiente = Intent(this, ConfirmarCita::class.java)
 
-        intent.putExtra("USER_ID", userId)
-        intent.putExtra("USER_NOMBRE", userNombre)
-        intent.putExtra("USER_APELLIDO", userApellido)
-        intent.putExtra("USER_EMAIL", this.intent.getStringExtra("USER_EMAIL")) // Asegurar email
+        siguiente.putExtra("USER_ID", userId)
+        siguiente.putExtra("USER_NOMBRE", userNombre)
+        siguiente.putExtra("USER_APELLIDO", userApellido)
+        siguiente.putExtra("USER_EMAIL", userEmail)
 
-        intent.putExtra("HORARIO_ID", horarioId)
+        siguiente.putExtra("HORARIO_ID", horarioId)
+        siguiente.putExtra("MEDICO_ID", medicoActual.id)
+        siguiente.putExtra("ESPECIALIDAD_ID", especialidadId)
+        siguiente.putExtra("ESPECIALIDAD", especialidadNombre)
 
-        intent.putExtra("ESPECIALIDAD", especialidadNombre)
-
-        intent.putExtra(
+        siguiente.putExtra(
             "MEDICO",
             "Dr(a). ${medicoActual.first_name} ${medicoActual.last_name}"
         )
 
-        intent.putExtra("CONSULTORIO", medicoActual.consultorio.toString())
+        siguiente.putExtra("SEDE", medicoActual.sede)
+        siguiente.putExtra("CONSULTORIO", medicoActual.consultorio)
+        siguiente.putExtra("FECHA", millis)
 
-        intent.putExtra("FECHA", millis)
-
-        startActivity(intent)
-
-        //--------------------------------------------
-
-        btnConfirmar.isEnabled = false
-
-//        lifecycleScope.launch {
-//            withContext(Dispatchers.IO) {
-//                db.citaDao().insertar(
-//                    Cita(
-//                        usuario_id = userId,
-//                        horario_id = horarioId,
-//                        consultorio = medicoActual.consultorio,
-//                        fecha = millis
-//                    )
-//                )
-//            }
-
-//            Snackbar.make(
-//                findViewById(android.R.id.content),
-//                "¡Cita agendada correctamente!",
-//                Snackbar.LENGTH_LONG
-//            ).setBackgroundTint(getColor(R.color.verde_confirmacion))
-//                .setTextColor(getColor(R.color.blanco))
-//                .addCallback(object : Snackbar.Callback() {
-//                    override fun onDismissed(snackbar: Snackbar, event: Int) {
-//                        val intent = Intent(this@SeleccionFechaHoraActivity, PaginaPrincipal::class.java)
-//                        intent.putExtra("USER_ID", userId)
-//                        intent.putExtra("USER_NOMBRE", userNombre)
-//                        intent.putExtra("USER_APELLIDO", userApellido)
-//                        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-//                        startActivity(intent)
-//                        finish()
-//                    }
-//                })
-//                .show()
-//        }
+        startActivity(siguiente)
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()

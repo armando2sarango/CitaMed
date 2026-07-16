@@ -21,6 +21,17 @@ class PageLogin : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Ya inició sesión antes: saltar directo al inicio
+        if (SesionManager.haySesion(this)) {
+            val i = Intent(this, PaginaPrincipal::class.java)
+            i.putExtra("USER_ID", SesionManager.id(this))
+            i.putExtra("USER_EMAIL", SesionManager.email(this))
+            i.putExtra("USER_NOMBRE", SesionManager.nombre(this))
+            i.putExtra("USER_APELLIDO", SesionManager.apellido(this))
+            startActivity(i)
+            finish()
+            return
+        }
         setContentView(R.layout.activity_page_login)
 
         db = CitaMedDatabase.getInstance(this)
@@ -57,6 +68,13 @@ class PageLogin : AppCompatActivity() {
                 login.isEnabled = true
 
                 if (credencialesOk) {
+                    SesionManager.guardar(
+                        this@PageLogin,
+                        usuario!!.id,
+                        usuario.email,
+                        usuario.first_name,
+                        usuario.last_name
+                    )
                     Snackbar.make(
                         findViewById(android.R.id.content),
                         "¡Bienvenido a CitaMed!",

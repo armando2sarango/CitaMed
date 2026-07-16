@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- El color de fondo gris/crema suave que se ve en tu imagen -->
-    <solid android:color="#E3E2CA" />
-    <!-- Radio de las esquinas redondeadas -->
+<!-- Si sigue usando bg_tarjeta en algun lado, este es el correcto.
+     El anterior tenia un color beige que no pertenece a la paleta. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/blanco" />
     <corners android:radius="16dp" />
 </shape>

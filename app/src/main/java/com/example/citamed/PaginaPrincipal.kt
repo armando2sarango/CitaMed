@@ -56,22 +56,37 @@ class PaginaPrincipal : AppCompatActivity() {
             popup.setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.opc_citas -> {
-                        // abrir Mis citas
+                        val i = Intent(this, MisCitasActivity::class.java)
+                        i.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+                        i.putExtra("USER_NOMBRE", nombre)
+                        i.putExtra("USER_APELLIDO", apellido)
+                        i.putExtra("USER_EMAIL", userEmail)
+                        startActivity(i)
                         true
                     }
                     R.id.opc_historial -> {
-                        // abrir Historial
+                        val i = Intent(this, HistorialActivity::class.java)
+                        i.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+                        i.putExtra("USER_NOMBRE", nombre)
+                        i.putExtra("USER_APELLIDO", apellido)
+                        i.putExtra("USER_EMAIL", userEmail)
+                        startActivity(i)
                         true
                     }
                     R.id.opc_perfil -> {
-                        val intent = Intent(this, ProfileActivity::class.java)
-                        intent.putExtra("USER_EMAIL", userEmail)
-                        startActivity(intent)
+                        val i = Intent(this, ProfileActivity::class.java)
+                        i.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+                        i.putExtra("USER_EMAIL", userEmail)
+                        i.putExtra("USER_NOMBRE", nombre)
+                        i.putExtra("USER_APELLIDO", apellido)
+                        startActivity(i)
                         true
                     }
                     R.id.opc_cerrar -> {
-                        val intent = Intent(this, PageLogin::class.java)
-                        startActivity(intent)
+                        SesionManager.cerrar(this)
+                        val i = Intent(this, PageLogin::class.java)
+                        i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(i)
                         finish()
                         true
                     }
@@ -91,6 +106,12 @@ class PaginaPrincipal : AppCompatActivity() {
             startActivity(intentNext)
         }
         findViewById<LinearLayout>(R.id.btn_menu_history).setOnClickListener {
+            val intentNext = Intent(this, HistorialActivity::class.java)
+            intentNext.putExtra("USER_ID", intent.getStringExtra("USER_ID"))
+            intentNext.putExtra("USER_NOMBRE", nombre)
+            intentNext.putExtra("USER_APELLIDO", apellido)
+            intentNext.putExtra("USER_EMAIL", userEmail)
+            startActivity(intentNext)
         }
         findViewById<LinearLayout>(R.id.btn_menu_profile).setOnClickListener {
             val intentNext = Intent(this, ProfileActivity::class.java)
@@ -101,8 +122,10 @@ class PaginaPrincipal : AppCompatActivity() {
             startActivity(intentNext)
         }
         findViewById<LinearLayout>(R.id.btn_menu_logout).setOnClickListener {
-            val intent = Intent(this, PageLogin::class.java)
-            startActivity(intent)
+            SesionManager.cerrar(this)
+            val i = Intent(this, PageLogin::class.java)
+            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(i)
             finish()
         }
     }

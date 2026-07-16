@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_app"
     tools:context=".ConfirmarCita">
 
-
-    <!-- ── HEADER + BARRA DE PROGRESO ── -->
+    <!-- ── HEADER + BARRA DE PROGRESO (paso 3 de 3) ── -->
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
@@ -16,16 +17,34 @@
         android:background="@color/azul_noche"
         android:orientation="vertical"
         android:paddingStart="24dp"
-        android:paddingTop="48dp"
+        android:paddingTop="32dp"
         android:paddingEnd="24dp"
         android:paddingBottom="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
+        <ImageView
+            android:id="@+id/ivLogoHeader"
+            android:layout_width="72dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:src="@drawable/citamedlogo3"
+            android:scaleType="fitStart"
+            android:contentDescription="CitaMed" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="Paso 3 de 3"
+            android:textColor="@color/azul_claro"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="Revise su cita"
             android:textColor="@color/blanco"
             android:textSize="22sp"
@@ -56,20 +75,333 @@
             <View
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_pill_step"
                 android:backgroundTint="@color/verde_confirmacion" />
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/bg_pill_step"
-                android:backgroundTint="@color/azul_claro" />
         </LinearLayout>
-
     </LinearLayout>
+
+    <!-- ── CONTENIDO ── -->
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/headerContainer"
+        app:layout_constraintBottom_toTopOf="@id/footerContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/txt_info1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="¿Todo está correcto?"
+                android:textColor="@color/azul_noche"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_info2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Toque &quot;Confirmar cita&quot; para reservar."
+                android:textColor="@color/texto_gris"
+                android:textSize="15sp" />
+
+            <!-- ── ESPECIALIDAD ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/lyt_especialidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="76dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/img_especialidad"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        app:srcCompat="@drawable/ic_especialidad"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ifEspecialidad"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Especialidad"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txt_reEspecialidad"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── MÉDICO ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/lyt_medico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="76dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/img_medico"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        app:srcCompat="@drawable/ic_especialidad"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ifMedico"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Su médico"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txt_reMedico"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── FECHA ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/lyt_fecha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="76dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/img_fecha"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        app:srcCompat="@drawable/ic_fecha"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ifFecha"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Fecha del turno"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txt_reFecha"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── HORA ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/lyt_Hora"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="76dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/img_Hora"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        app:srcCompat="@drawable/ic_pending"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ifHora"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Hora del turno"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txt_reHora"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── LUGAR ── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/lyt_Lugar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/blanco"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="76dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/img_Lugar"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        app:srcCompat="@drawable/ic_ubicacion"
+                        app:tint="@color/azul_marca" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ifLugar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Lugar"
+                            android:textColor="@color/texto_gris"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txt_reLugar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/azul_noche"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txt_reConsultorio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/texto_gris"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── CONFIRMAR ── -->
+            <Button
+                android:id="@+id/bt_confirmar"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/verde_confirmacion"
+                android:stateListAnimator="@null"
+                android:text="✔  Confirmar cita"
+                android:textAllCaps="false"
+                android:textColor="@color/blanco"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
 
     <!-- ── PIE: Regresar / Ayuda ── -->
     <LinearLayout
@@ -117,221 +449,5 @@
             android:paddingTop="10dp"
             android:paddingBottom="10dp" />
     </LinearLayout>
-
-    <!-- ── Cuadros de informacion── -->
-
-    <TextView
-        android:id="@+id/txt_info1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
-        android:text="¿Todo está correcto?"
-        android:textColor="@color/texto_gris"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@+id/headerContainer"
-        tools:layout_editor_absoluteX="2dp" />
-
-    <TextView
-        android:id="@+id/txt_info2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text='Toque "Confirmar" para reservar.'
-        android:textColor="@color/texto_gris"
-        android:textSize="16sp"
-        app:layout_constraintTop_toBottomOf="@+id/txt_info1"
-        tools:layout_editor_absoluteX="0dp" />
-
-    <!-- ── RECUPERACION DE  DATOS── -->
-
-    <LinearLayout
-        android:id="@+id/lyt_especialidad"
-        android:layout_width="380dp"
-        android:layout_height="80dp"
-        android:background="@drawable/bg_tarjeta"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="23dp"
-        app:layout_constraintBottom_toTopOf="@+id/footerContainer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txt_info2"
-        app:layout_constraintVertical_bias="0.034">
-
-        <ImageView
-            android:id="@+id/img_especialidad"
-            android:layout_width="59dp"
-            android:layout_height="43dp"
-            android:layout_weight="0"
-            app:srcCompat="@drawable/ic_especialidad" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txt_ifEspecialidad"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Especialidad"
-                android:textColor="@color/texto_gris"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/txt_reEspecialidad"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="" />
-        </LinearLayout>
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/lyt_fecha"
-        android:layout_width="380dp"
-        android:layout_height="84dp"
-        android:background="@drawable/bg_tarjeta"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="23dp"
-        app:layout_constraintBottom_toTopOf="@+id/footerContainer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.483"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lyt_especialidad"
-        app:layout_constraintVertical_bias="0.068">
-
-        <ImageView
-            android:id="@+id/img_fecha"
-            android:layout_width="59dp"
-            android:layout_height="43dp"
-            android:layout_weight="0"
-            app:srcCompat="@drawable/ic_fecha" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txt_ifFecha"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Fecha del turno"
-                android:textColor="@color/texto_gris" />
-
-            <TextView
-                android:id="@+id/txt_reFecha"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="" />
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/lyt_Hora"
-        android:layout_width="380dp"
-        android:layout_height="84dp"
-        android:background="@drawable/bg_tarjeta"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="23dp"
-        app:layout_constraintBottom_toTopOf="@+id/footerContainer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lyt_fecha"
-        app:layout_constraintVertical_bias="0.107">
-
-        <ImageView
-            android:id="@+id/img_Hora"
-            android:layout_width="52dp"
-            android:layout_height="43dp"
-            android:layout_weight="0"
-            app:srcCompat="@drawable/ic_pending" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txt_ifHora"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Hora del turno"
-                android:textColor="@color/texto_gris" />
-
-            <TextView
-                android:id="@+id/txt_reHora"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/lyt_Lugar"
-        android:layout_width="380dp"
-        android:layout_height="84dp"
-        android:background="@drawable/bg_tarjeta"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="23dp"
-        app:layout_constraintBottom_toTopOf="@+id/footerContainer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lyt_Hora"
-        app:layout_constraintVertical_bias="0.161">
-
-        <ImageView
-            android:id="@+id/img_Lugar"
-            android:layout_width="52dp"
-            android:layout_height="43dp"
-            android:layout_weight="0"
-            app:srcCompat="@drawable/ic_ubicacion" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txt_ifLugar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Lugar" />
-
-            <TextView
-                android:id="@+id/txt_reLugar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/bt_confirmar"
-        android:layout_width="wrap_content"
-        android:layout_height="55dp"
-        android:backgroundTint="@color/azul_noche"
-        android:text="✔ Confirmar cita"
-        android:textAllCaps="false"
-        android:textColor="@color/blanco"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:cornerRadius="18dp"
-        app:layout_constraintBottom_toTopOf="@+id/footerContainer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/lyt_Lugar" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

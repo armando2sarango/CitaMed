@@ -13,7 +13,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CitaMed">
         <activity
-            android:name=".CitaReservada"
+            android:name=".NuevaPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".dialog_ayuda"
+            android:exported="false" />
+        <activity
+            android:name=".HistorialActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CitaAgendada"
             android:exported="false" />
         <activity
             android:name=".ConfirmarCita"

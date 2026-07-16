@@ -17,5 +17,6 @@ data class Medico (
     val created_at: Long = System.currentTimeMillis(),
     val updated_at: Long = System.currentTimeMillis(),
     val cellphone:Int,
+    val sede: String,
     val consultorio: Int
 )
