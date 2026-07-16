@@ -35,6 +35,7 @@ class ConfirmarCita : AppCompatActivity() {
 
         //RECUPERAR LOS DATOS
         val userId = intent.getStringExtra("USER_ID") ?: ""
+        val userEmail = intent.getStringExtra("USER_EMAIL") ?: ""
         val userNombre = intent.getStringExtra("USER_NOMBRE") ?: ""
         val userApellido = intent.getStringExtra("USER_APELLIDO") ?: ""
 
@@ -59,7 +60,7 @@ class ConfirmarCita : AppCompatActivity() {
                         Cita(
                             usuario_id = userId,
                             horario_id = horarioId,
-                            consultorio = consultorioID,
+                            consultorio = consultorioID.toIntOrNull() ?: 0,
                             fecha = fechaMillis
                         )
 
@@ -72,8 +73,8 @@ class ConfirmarCita : AppCompatActivity() {
                     "¡Cita agendada correctamente!",
                     Snackbar.LENGTH_LONG
                 )
-                    .setBackgroundTint(getColor(R.color.verde_confirmacion))
-                    .setTextColor(getColor(R.color.blanco))
+                    .setBackgroundTint(androidx.core.content.ContextCompat.getColor(this@ConfirmarCita, R.color.verde_confirmacion))
+                    .setTextColor(androidx.core.content.ContextCompat.getColor(this@ConfirmarCita, R.color.blanco))
                     .addCallback(object : Snackbar.Callback() {
 
                         override fun onDismissed(
@@ -87,6 +88,7 @@ class ConfirmarCita : AppCompatActivity() {
                             )
 
                             intent.putExtra("USER_ID", userId)
+                            intent.putExtra("USER_EMAIL", userEmail) // Pasar el email de vuelta
                             intent.putExtra("USER_NOMBRE", userNombre)
                             intent.putExtra("USER_APELLIDO", userApellido)
 
@@ -126,7 +128,7 @@ class ConfirmarCita : AppCompatActivity() {
         txtEspecialidad.text = especialidad
         txtFecha.text = formatoFecha.format(fecha)
         txtHora.text = formatoHora.format(fecha)
-        txtLugar.text = consultorio
+        txtLugar.text = consultorioID
 
 
     }

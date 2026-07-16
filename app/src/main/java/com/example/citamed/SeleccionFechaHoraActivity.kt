@@ -177,7 +177,7 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
     private fun encontrarPrimeraFechaDisponible(): Calendar? {
         val fecha = Calendar.getInstance()
         limpiarHora(fecha)
-        repeat(60) {
+        repeat(180) { // Buscamos en los próximos 6 meses
             if (horarioPorDia.containsKey(fecha.get(Calendar.DAY_OF_WEEK))) {
                 return fecha.clone() as Calendar
             }
@@ -393,10 +393,19 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         val millis = fechaHoraSeleccionadaMillis
         val medicoActual = medico
 
-        if (horarioId == null || millis == null || medicoActual == null || userId.isEmpty()) {
+        if (horarioId == null || millis == null || medicoActual == null) {
             Snackbar.make(
                 findViewById(android.R.id.content),
                 "Elija un día y una hora antes de confirmar.",
+                Snackbar.LENGTH_LONG
+            ).show()
+            return
+        }
+
+        if (userId.isEmpty()) {
+            Snackbar.make(
+                findViewById(android.R.id.content),
+                "Error de sesión: ID de usuario no encontrado. Reintente el proceso.",
                 Snackbar.LENGTH_LONG
             ).show()
             return
@@ -408,6 +417,7 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
         intent.putExtra("USER_ID", userId)
         intent.putExtra("USER_NOMBRE", userNombre)
         intent.putExtra("USER_APELLIDO", userApellido)
+        intent.putExtra("USER_EMAIL", this.intent.getStringExtra("USER_EMAIL")) // Asegurar email
 
         intent.putExtra("HORARIO_ID", horarioId)
 
@@ -418,7 +428,7 @@ class SeleccionFechaHoraActivity : AppCompatActivity() {
             "Dr(a). ${medicoActual.first_name} ${medicoActual.last_name}"
         )
 
-        intent.putExtra("CONSULTORIO", medicoActual.consultorio)
+        intent.putExtra("CONSULTORIO", medicoActual.consultorio.toString())
 
         intent.putExtra("FECHA", millis)
 
