@@ -25,10 +25,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * HISTORIAL: citas asistidas, canceladas, y las pendientes cuya fecha ya pasó.
- * Es una pantalla de consulta: aquí no se puede hacer nada, solo mirar.
- */
+
 class HistorialActivity : AppCompatActivity() {
 
     private data class CitaDetalle(
@@ -167,7 +164,6 @@ class HistorialActivity : AppCompatActivity() {
         return card
     }
 
-    /** Píldora con el estado. La fecha ya pasó, así que el estado es lo que importa. */
     private fun crearEtiquetaEstado(cita: Cita): TextView {
         val vencidaSinMarcar =
             cita.estado == EstadoCita.PENDIENTE && cita.fecha < System.currentTimeMillis()

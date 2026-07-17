@@ -11,7 +11,6 @@ interface UsuarioDao {
     @Insert
     suspend fun insertar(usuario: Usuario)
 
-    // Trae al usuario por su correo. Se usa en el login y para validar el registro.
     @Query("SELECT * FROM usuarios WHERE email = :correo LIMIT 1")
     suspend fun buscarPorCorreo(correo: String): Usuario?
 

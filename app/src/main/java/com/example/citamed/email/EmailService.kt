@@ -11,7 +11,7 @@ class EmailService {
     companion object {
         private const val LOGO_URL = "https://i.imgur.com/ms4VdSC.png"
 
-        // Paleta de marca
+
         private const val AZUL_NOCHE = "#042C53"
         private const val AZUL_MARCA = "#185FA5"
         private const val AZUL_CLARO = "#85B7EB"

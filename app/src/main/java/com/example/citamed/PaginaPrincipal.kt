@@ -36,10 +36,8 @@ class PaginaPrincipal : AppCompatActivity() {
         fabHome.setOnClickListener {
         }
 
-        // ── BOTÓN AGENDAR CITA ──
         findViewById<Button>(R.id.btnAgendar).setOnClickListener {
             val intentNext = Intent(this, SeleccionEspecialidadActivity::class.java)
-            // Pasar los datos del usuario para el flujo de la cita
             val currentUserId = intent.getStringExtra("USER_ID")
             intentNext.putExtra("USER_ID", currentUserId)
             intentNext.putExtra("USER_NOMBRE", nombre)

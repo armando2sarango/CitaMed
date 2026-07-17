@@ -24,11 +24,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-/**
- * Paso 2 de 3 del flujo de "Agendar cita".
- * El usuario elige su médico (viene uno por defecto), el día y la hora,
- * según los horarios reales del médico para la especialidad elegida.
- */
+
 class SeleccionFechaHoraActivity : AppCompatActivity() {
 
     private data class FranjaHoraria(val etiqueta: String, val hora: Int, val minuto: Int)

@@ -15,10 +15,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 
-/**
- * Paso 3 de la recuperación: contraseña nueva.
- * Las mismas reglas que en RegistroActivity.
- */
+
 class NuevaPasswordActivity : AppCompatActivity() {
 
     private lateinit var repository: PasswordResetRepository
@@ -96,7 +93,7 @@ class NuevaPasswordActivity : AppCompatActivity() {
         finish()
     }
 
-    // ── Validaciones: mismas reglas que RegistroActivity ──
+
 
     private fun configurarValidacionEnVivo() {
         etPassword.setOnFocusChangeListener { _, f -> if (!f) validarPassword() }

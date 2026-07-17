@@ -23,10 +23,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * Paso 3 de 3: el usuario revisa el resumen y confirma.
- * Al confirmar se guarda la cita y se pasa a CitaAgendada.
- */
 class ConfirmarCita : AppCompatActivity() {
 
     private lateinit var db: CitaMedDatabase
@@ -37,14 +33,13 @@ class ConfirmarCita : AppCompatActivity() {
         setContentView(R.layout.activity_confirmar_cita)
         db = CitaMedDatabase.getInstance(this)
 
-        // Con enableEdgeToEdge el pie quedaba debajo de la barra de gestos
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { _, insets ->
             val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             findViewById<View>(R.id.footerContainer).updatePadding(bottom = dp(24) + barras.bottom)
             insets
         }
 
-        // ── DATOS RECIBIDOS ──
+
         val userId = intent.getStringExtra("USER_ID") ?: ""
         val userEmail = intent.getStringExtra("USER_EMAIL") ?: ""
         val userNombre = intent.getStringExtra("USER_NOMBRE") ?: ""
@@ -54,11 +49,11 @@ class ConfirmarCita : AppCompatActivity() {
         val especialidad = intent.getStringExtra("ESPECIALIDAD") ?: ""
         val medico = intent.getStringExtra("MEDICO") ?: ""
         val sede = intent.getStringExtra("SEDE") ?: ""
-        val consultorio = intent.getIntExtra("CONSULTORIO", 0)   // número, no texto
+        val consultorio = intent.getIntExtra("CONSULTORIO", 0)
         val textoConsultorio = "Consultorio $consultorio"
         val fechaMillis = intent.getLongExtra("FECHA", 0)
 
-        // ── FORMATOS ──
+
         val fecha = Date(fechaMillis)
         val es = Locale("es", "ES")
 
@@ -68,7 +63,7 @@ class ConfirmarCita : AppCompatActivity() {
 
         val textoHora = SimpleDateFormat("hh:mm a", es).format(fecha)
 
-        // ── MOSTRAR ──
+
         findViewById<TextView>(R.id.txt_reEspecialidad).text = especialidad
         findViewById<TextView>(R.id.txt_reMedico).text = medico
         findViewById<TextView>(R.id.txt_reFecha).text = textoFecha
@@ -76,7 +71,7 @@ class ConfirmarCita : AppCompatActivity() {
         findViewById<TextView>(R.id.txt_reLugar).text = sede
         findViewById<TextView>(R.id.txt_reConsultorio).text = textoConsultorio
 
-        // ── PIE ──
+
         findViewById<TextView>(R.id.txtRegresar).setOnClickListener { finish() }
         findViewById<TextView>(R.id.txtAyuda).setOnClickListener {
             AyudaDialog.mostrar(
@@ -85,7 +80,7 @@ class ConfirmarCita : AppCompatActivity() {
             )
         }
 
-        // ── CONFIRMAR ──
+
         val btnConfirmar = findViewById<Button>(R.id.bt_confirmar)
         btnConfirmar.setOnClickListener {
             btnConfirmar.isEnabled = false
@@ -94,7 +89,6 @@ class ConfirmarCita : AppCompatActivity() {
             lifecycleScope.launch {
                 val resultado = withContext(Dispatchers.IO) {
                     try {
-                        // Alguien más pudo tomar esta hora mientras el usuario revisaba
                         if (db.citaDao().contarCitasEnHorario(horarioId, fechaMillis) > 0) {
                             "OCUPADO"
                         } else {

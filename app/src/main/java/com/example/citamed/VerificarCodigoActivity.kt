@@ -17,10 +17,7 @@ import com.example.citamed.repository.PasswordResetRepository
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
-/**
- * Paso 2 de la recuperación: solo comprueba que el código sea correcto.
- * La contraseña nueva se pide en NuevaPasswordActivity.
- */
+
 class VerificarCodigoActivity : AppCompatActivity() {
 
     private lateinit var repository: PasswordResetRepository

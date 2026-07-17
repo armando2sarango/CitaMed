@@ -21,7 +21,7 @@ class PageLogin : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Ya inició sesión antes: saltar directo al inicio
+
         if (SesionManager.haySesion(this)) {
             val i = Intent(this, PaginaPrincipal::class.java)
             i.putExtra("USER_ID", SesionManager.id(this))

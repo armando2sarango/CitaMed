@@ -15,7 +15,7 @@ class PasswordResetRepository(
         val usuario = usuarioDao.buscarPorCorreo(email)
             ?: return Result.failure(Exception("No existe una cuenta con ese correo"))
 
-        // 4 dígitos, siempre con ceros a la izquierda: 0007, no 7
+
         val codigo = (0..9999).random().toString().padStart(4, '0')
         val expiracion = System.currentTimeMillis() + (15 * 60 * 1000L)
 
@@ -28,11 +28,7 @@ class PasswordResetRepository(
         return Result.success(Unit)
     }
 
-    /**
-     * Solo comprueba que el código sirva. NO lo marca como usado:
-     * si la persona abandona en la pantalla de contraseña, el código
-     * debe seguir vivo para que pueda volver.
-     */
+
     suspend fun validarCodigo(email: String, codigoIngresado: String): Result<Unit> {
         val usuario = usuarioDao.buscarPorCorreo(email)
             ?: return Result.failure(Exception("Usuario no encontrado"))
@@ -47,7 +43,6 @@ class PasswordResetRepository(
         return Result.success(Unit)
     }
 
-    /** Vuelve a validar y recién ahí quema el código y cambia la contraseña. */
     suspend fun cambiarPassword(
         email: String,
         codigoIngresado: String,

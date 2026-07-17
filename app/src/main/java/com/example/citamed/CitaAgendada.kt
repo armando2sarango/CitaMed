@@ -7,10 +7,7 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 
-/**
- * Pantalla final. No es un paso del flujo: es el resultado.
- * Por eso no lleva barra de progreso.
- */
+
 class CitaAgendada : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,8 +37,7 @@ class CitaAgendada : AppCompatActivity() {
 
         findViewById<Button>(R.id.bt_listo).setOnClickListener { irAlInicio() }
 
-        // El gesto "atrás" hace lo mismo que Listo:
-        // no debe devolver a confirmar una cita ya agendada
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = irAlInicio()
         })

@@ -27,13 +27,9 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * MIS CITAS: solo las pendientes que todavía no han pasado.
- * Las canceladas y las que ya pasaron viven en HistorialActivity.
- */
+
 class MisCitasActivity : AppCompatActivity() {
 
-    /** Une la cita con los datos que hay que ir a buscar a otras tablas. */
     private data class CitaDetalle(
         val cita: Cita,
         val medico: String,

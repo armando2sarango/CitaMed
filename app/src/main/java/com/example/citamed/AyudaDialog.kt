@@ -16,7 +16,7 @@ object AyudaDialog {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setContentView(R.layout.activity_dialog_ayuda)
 
-        // Sin esto se ve el fondo cuadrado del sistema detrás de las esquinas
+
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
             (context.resources.displayMetrics.widthPixels * 0.86).toInt(),

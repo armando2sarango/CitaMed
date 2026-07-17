@@ -22,9 +22,6 @@ class ProfileActivity : AppCompatActivity() {
     private lateinit var tvAddress: TextView
 
     private lateinit var db: CitaMedDatabase
-
-    // Los rellenamos con lo que llegue por Intent, y los corregimos
-    // con los datos reales de la base apenas carga el usuario.
     private var userId: String? = null
     private var userEmail: String? = null
     private var userNombre: String? = null
@@ -68,10 +65,6 @@ class ProfileActivity : AppCompatActivity() {
                 tvName.text = "No pudimos cargar su perfil"
                 return@launch
             }
-
-            // La base es la fuente de verdad. Si esta pantalla se abrió sin
-            // USER_ID (pasa desde el menú de 3 puntos), aquí se repara y las
-            // demás pantallas reciben los datos completos.
             userId = user.id
             userEmail = user.email
             userNombre = user.first_name
@@ -109,7 +102,6 @@ class ProfileActivity : AppCompatActivity() {
             irA(HistorialActivity::class.java)
         }
 
-        // Ya estamos aquí
         findViewById<LinearLayout>(R.id.btn_menu_profile).setOnClickListener { }
 
         findViewById<LinearLayout>(R.id.btn_menu_logout).setOnClickListener {
